@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}{{ p.name }} · TraceLoop{% endblock %}{% block body %}
+<div class="passport-head"><div><p class="pid">{{ p.id }} · Batch {{ p.batch_no }}</p><h1>{{ p.name }}</h1>
+{% if ok %}<span class="badge ok">History verified</span>{% else %}<span class="badge bad">History altered at event {{ broken + 1 }}</span>{% endif %}
+<p style="max-width:44ch">{{ p.category }}, made in {{ p.origin }}. Scan the code to open this passport on any phone.</p></div>
+<img src="{{ url_for('qr', pid=p.id) }}" alt="QR code linking to this passport"></div>
+<dl class="facts"><div><dt>Materials</dt><dd>{{ p.materials }}</dd></div>
+<div><dt>Carbon footprint</dt><dd>{{ p.carbon_kg }} kg CO₂e</dd></div>
+<div><dt>Recycled content</dt><dd>{{ p.recycled_pct|round|int }}%</dd></div>
+<div><dt>Repairability</dt><dd>{{ p.repair_score }} / 10</dd></div>
+<div><dt>Recyclable</dt><dd>{{ 'Yes' if p.recyclable else 'No' }}</dd></div>
+<div><dt>Certifications</dt><dd>{{ p.certifications or 'None listed' }}</dd></div>
+<div><dt>Circularity score</dt><dd class="score">{{ score }}<small>/100</small></dd></div></dl>
+<h2>Lifecycle history</h2>
+<ol class="timeline">{% for e in events %}<li class="{{ 'broken' if broken is not none and loop.index0 >= broken }}">
+<strong>{{ e.type }}</strong><br><small>{{ e.timestamp }} UTC · {{ e.location }} · {{ e.actor or 'Unknown' }} ({{ e.actor_role }})</small>
+<div>{{ e.notes }}</div><div class="hash">link {{ e.prev_hash[:10] }} → {{ e.hash[:10] }}</div></li>{% endfor %}</ol>
+{% if allowed %}<h2>Add an event</h2><form class="stack" method="post" action="{{ url_for('record_event', pid=p.id) }}">
+<label>Event<select name="type">{% for t in allowed %}<option>{{ t }}</option>{% endfor %}</select></label>
+<label>Location<input name="location" required></label><label>Notes<textarea name="notes" rows="2"></textarea></label>
+<button>Record event</button></form>{% endif %}
+{% if g.user and g.user.role == 'admin' %}<form method="post" action="{{ url_for('tamper', pid=p.id) }}" style="margin-top:2rem">
+<button class="alt">Demo: tamper with the first event</button></form>{% endif %}
+{% endblock %}

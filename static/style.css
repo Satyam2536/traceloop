@@ -1,0 +1,39 @@
+:root{--ink:#14302b;--mist:#eaf0ee;--paper:#f7faf9;--line:#cdd9d5;--accent:#e8a317;--ok:#1f7a4d;--bad:#b3261e;--muted:#5b6f6a}
+@media (prefers-color-scheme:dark){:root{--ink:#e3efec;--mist:#1a2a27;--paper:#101b19;--line:#2c403c;--muted:#93a8a3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style",Georgia,serif;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:2.2rem}a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+nav{border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:1.25rem;align-items:center;padding:.9rem 1.25rem}
+.logo{font-family:Georgia,serif;font-size:1.3rem;font-weight:700;text-decoration:none;margin-right:auto;display:flex;gap:.5rem;align-items:center}
+.logo i{width:1.1rem;height:1.1rem;border:3px solid var(--accent);border-radius:50%;display:inline-block}
+main{padding:2rem 0 4rem}
+.flash{background:var(--mist);border-left:4px solid var(--accent);padding:.7rem 1rem;margin-bottom:1rem}
+.btn,button{background:var(--ink);color:var(--paper);border:0;padding:.6rem 1.1rem;border-radius:6px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt,button.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+form.stack{display:grid;gap:.9rem;max-width:520px}label{display:grid;gap:.25rem;font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:.85rem}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:1.5rem 0}
+.stat{border-top:3px solid var(--accent);padding-top:.5rem}.stat b{font-size:1.8rem;display:block;font-family:Georgia,serif}.stat span{color:var(--muted);font-size:.9rem}
+.bars{display:grid;gap:.5rem;margin:1rem 0 2rem}.bar{display:grid;grid-template-columns:120px 1fr 30px;gap:.6rem;align-items:center;font-size:.9rem}
+.bar div{background:var(--mist);height:.8rem;border-radius:4px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--ink)}
+.passport-head{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;border-bottom:1px solid var(--line);padding-bottom:1.5rem}
+.passport-head img{width:150px;height:150px;background:#fff;padding:6px;border-radius:6px}
+.pid{font-family:ui-monospace,Menlo,monospace;color:var(--muted)}
+.badge{display:inline-block;padding:.25rem .7rem;border-radius:99px;font-size:.9rem;font-weight:600;color:#fff}
+.badge.ok{background:var(--ok)}.badge.bad{background:var(--bad)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem 2rem;margin:1.5rem 0}.facts dt{color:var(--muted);font-size:.85rem}.facts dd{margin:0;font-weight:600}
+.score{font-family:Georgia,serif;font-size:2.4rem}
+.timeline{list-style:none;margin:1.5rem 0;padding:0 0 0 1.6rem;border-left:3px solid var(--ink);position:relative}
+.timeline li{position:relative;padding:0 0 1.6rem 1rem}
+.timeline li::before{content:"";position:absolute;left:-2.2rem;top:.25rem;width:.95rem;height:.95rem;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.timeline li.broken::before{border-color:var(--bad);background:var(--bad)}
+.timeline small{color:var(--muted)}.hash{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:var(--muted);word-break:break-all}
+.hero{padding:3rem 0 2rem;max-width:640px}.hero p{font-size:1.15rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+@media(max-width:620px){.passport-head,.row{grid-template-columns:1fr}.bar{grid-template-columns:90px 1fr 24px}}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Every product has a story. Scan it.</h1>
+<p>TraceLoop gives each product a digital passport that follows it from factory to recycler, with a tamper-evident record of every step.</p>
+<p><a class="btn" href="{{ url_for('passport', pid='TL-DEMO0001') }}">See a sample passport</a>
+<a class="btn alt" href="{{ url_for('register') }}">Create an account</a></p></section>
+<div class="steps"><div><h3>Register</h3><p>Manufacturers create a passport with materials, origin and carbon data.</p></div>
+<div><h3>Record</h3><p>Shippers, stores, owners and recyclers add events as the product moves.</p></div>
+<div><h3>Verify</h3><p>Each event is hash-linked to the last, so edits to history are detected.</p></div></div>
+{% endblock %}

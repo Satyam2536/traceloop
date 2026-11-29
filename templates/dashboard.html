@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Dashboard · TraceLoop{% endblock %}{% block body %}
+<h1>Dashboard</h1>
+<div class="stats"><div class="stat"><b>{{ totals.count }}</b><span>products tracked</span></div>
+<div class="stat"><b>{{ totals.carbon }} kg</b><span>total CO₂e</span></div>
+<div class="stat"><b>{{ totals.avg_score }}/100</b><span>average circularity score</span></div></div>
+<h2>Products by stage</h2><div class="bars">
+{% for s, n in stages.items() %}<div class="bar"><span>{{ s }}</span><div><i style="width:{{ (n / totals.count * 100) if totals.count else 0 }}%"></i></div><b>{{ n }}</b></div>{% endfor %}</div>
+<h2>All products</h2>
+{% if products %}<div class="scroll"><table><tr><th>ID</th><th>Name</th><th>Category</th><th>Latest event</th><th>Score</th></tr>
+{% for p in products %}<tr><td><a href="{{ url_for('passport', pid=p.id) }}">{{ p.id }}</a></td><td>{{ p.name }}</td><td>{{ p.category }}</td><td>{{ p.stage }}</td><td>{{ p.score }}</td></tr>{% endfor %}</table></div>
+{% else %}<p>No products yet. Manufacturers can create the first passport from “New product”.</p>{% endif %}
+{% endblock %}
